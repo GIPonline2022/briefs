@@ -1234,7 +1234,7 @@ var GipReportJournal = {
       return Object.assign({}, KIND.periodDefault);
     }
     function savePeriod() { try { window.localStorage.setItem(pkey, JSON.stringify(period)); } catch (x) { /* живёт до перезагрузки */ } }
-    // Своё значение автообновления — у каждого пользователя и формы списка, рядом с периодом; нет — «як у всіх» (п. 3.12).
+    // Своё значение автообновления — у каждого пользователя и формы списка, рядом с периодом; нет — «за замовчуванням» (п. 3.12).
     function loadAuto() {
       try { var a = JSON.parse(window.localStorage.getItem(akey) || 'null'); if (a && a.kind === 'own' && a.n >= 30 && a.n <= 3600) return a; } catch (x) { /* хранилища нет */ }
       return { kind: 'all' };
@@ -1553,7 +1553,7 @@ var GipReportJournal = {
     function autoHtml() {
       var g = data.settings.refreshSec, own = auto.kind === 'own';
       return '<div class="go-pop" data-win="auto" role="dialog" aria-label="Автооновлення"><b>Автооновлення</b>' +
-        '<label><input type="radio" name="ak" value="all"' + (own ? '' : ' checked') + '> Як у всіх — ' + g + ' с</label>' +
+        '<label><input type="radio" name="ak" value="all"' + (own ? '' : ' checked') + '> За замовчуванням: кожні ' + g + ' с</label>' +
         '<label><input type="radio" name="ak" value="own"' + (own ? ' checked' : '') + '> Своє: кожні <input class="go-in" type="number" min="30" max="3600" step="1" data-an="1" value="' + (own ? auto.n : g) + '"> с</label>' +
         '<div class="go-perr" data-aerr="1"></div><div class="go-row"><button type="button" class="go-btn primary" data-act="aapply">Застосувати</button>' +
         '<button type="button" class="go-btn" data-act="wclose">Скасувати</button></div><div class="go-note">' + NOTE.auto + '</div></div>';
